@@ -6,15 +6,21 @@ public class GuessingApp {
 
     public static void main(String[] args) throws InvalidInputException {
 
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("===================================");
         System.out.println("Welcome to the Guessing App");
+        System.out.println("===================================");
+
+        System.out.print("Enter player name: ");
+        String playerName = sc.nextLine();
 
         GameConfig gameConfig = new GameConfig();
         gameConfig.showResult();
 
-        Scanner sc = new Scanner(System.in);
-
         int attempts = 0;
         int hintsUsed = 0;
+        boolean win = false;
 
         while (attempts < gameConfig.getMAX_ATTEMPTS()) {
 
@@ -42,10 +48,12 @@ public class GuessingApp {
             System.out.println(result);
 
             if ("Correct".equals(result)) {
+                win = true;
                 break;
             }
         }
 
+        StorageService.saveResult(playerName, attempts, win);
         sc.close();
     }
 }
