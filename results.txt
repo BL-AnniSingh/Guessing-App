@@ -1,1 +1,3 @@
 Player: anni  ,Attempts: 7 ,Result: LOSE
+Player: anni singh  ,Attempts: 7 ,Result: LOSE
+Player: anni singh  ,Attempts: 7 ,Result: LOSE

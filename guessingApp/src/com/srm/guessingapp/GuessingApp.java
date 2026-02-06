@@ -7,53 +7,59 @@ public class GuessingApp {
     public static void main(String[] args) throws InvalidInputException {
 
         Scanner sc = new Scanner(System.in);
+        boolean restart;
 
-        System.out.println("===================================");
-        System.out.println("Welcome to the Guessing App");
-        System.out.println("===================================");
+        do {
+            System.out.println("===================================");
+            System.out.println("Welcome to the Guessing App");
+            System.out.println("===================================");
 
-        System.out.print("Enter player name: ");
-        String playerName = sc.nextLine();
+            System.out.print("Enter player name: ");
+            String playerName = sc.nextLine();
 
-        GameConfig gameConfig = new GameConfig();
-        gameConfig.showResult();
+            GameConfig gameConfig = new GameConfig();
+            gameConfig.showResult();
 
-        int attempts = 0;
-        int hintsUsed = 0;
-        boolean win = false;
+            int attempts = 0;
+            int hintsUsed = 0;
+            boolean win = false;
 
-        while (attempts < gameConfig.getMAX_ATTEMPTS()) {
+            while (attempts < gameConfig.getMAX_ATTEMPTS()) {
 
-            System.out.println("Enter your guess:");
-            int guess = ValidationService.validatedateInput(sc.nextLine());
-            attempts++;
+                System.out.println("Enter your guess:");
+                int guess = ValidationService.validatedateInput((sc.nextLine()));
+                attempts++;
 
-            String result = GuessValidator.validateGuess(
-                    guess,
-                    gameConfig.getTargetNumber()
-            );
-
-            if (!"Correct".equals(result)
-                    && hintsUsed < gameConfig.getMaxHints()) {
-
-                hintsUsed++;
-                System.out.println(
-                        HintService.generateHint(
-                                gameConfig.getTargetNumber(),
-                                hintsUsed
-                        )
+                String result = GuessValidator.validateGuess(
+                        guess,
+                        gameConfig.getTargetNumber()
                 );
+
+                if (!"Correct".equals(result)
+                        && hintsUsed < gameConfig.getMaxHints()) {
+
+                    hintsUsed++;
+                    System.out.println(
+                            HintService.generateHint(
+                                    gameConfig.getTargetNumber(),
+                                    hintsUsed
+                            )
+                    );
+                }
+
+                System.out.println(result);
+
+                if ("Correct".equals(result)) {
+                    win = true;
+                    break;
+                }
             }
 
-            System.out.println(result);
+            StorageService.saveResult(playerName, attempts, win);
+            restart = GameController.restartGame(sc);
 
-            if ("Correct".equals(result)) {
-                win = true;
-                break;
-            }
-        }
+        } while (restart);
 
-        StorageService.saveResult(playerName, attempts, win);
         sc.close();
     }
 }
